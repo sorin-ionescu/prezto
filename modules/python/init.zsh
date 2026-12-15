@@ -150,8 +150,7 @@ if (( $+VIRTUALENVWRAPPER_VIRTUALENV || $+commands[virtualenv] )) \
 fi
 
 # Load conda into the shell session, if requested.
-zstyle -T ':prezto:module:python' conda-init
-if (( $? && $+commands[conda] )); then
+if zstyle -t ':prezto:module:python' conda-init && (( $+commands[conda] )); then
   if (( $(conda ..changeps1) )); then
     echo "To make sure Conda doesn't change your prompt (should do that in the prompt module) run:\n  conda config --set changeps1 false"
     # TODO:
