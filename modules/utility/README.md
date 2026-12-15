@@ -66,13 +66,16 @@ zstyle ':prezto:module:utility:make' color 'no'
 
 ### Download Helper
 
-To configure the download helper to be used with alias `get`, add the following
-to _`${ZDOTDIR:-$HOME}/.zpreztorc`_, and replace `'<helper>'` with `'curl'`,
-`'wget'` or `'aria2c'`.
+To use `aria2c` for `get`, install it, make sure it is on your `PATH`, and add
+the following to _`${ZDOTDIR:-$HOME}/.zpreztorc`_:
 
 ```sh
-zstyle -s ':prezto:module:utility:download' helper '<helper>'
+zstyle ':prezto:module:utility:download' helper 'aria2c'
 ```
+
+Open a new shell and run `alias get` to check which command is selected.
+You can also choose `curl` or `wget`. If the selected helper is unavailable,
+the module falls back to `curl` when it is installed.
 
 ## Aliases
 
@@ -93,12 +96,14 @@ zstyle -s ':prezto:module:utility:download' helper '<helper>'
 - `mysql`
 - `rm`
 
-To disable all spelling corrections, add the following line to
+To keep the utility module from enabling Zsh's `CORRECT` option, add this line to
 _`${ZDOTDIR:-$HOME}/.zpreztorc`_:
 
 ```sh
 zstyle ':prezto:module:utility' correct 'no'
 ```
+
+If `CORRECT` is already enabled, it stays enabled.
 
 ### Disabled File Globbing
 
@@ -161,15 +166,16 @@ zstyle ':prezto:module:utility' correct 'no'
 
 ### Safe ops
 
-By default, `cp`,`ln`, `mv` and `rm` are aliased to their interactive variants.
-If this is not desired, it can be disabled by adding the following line to
+By default, the module adds `-i` to the `cp`, `ln`, `mv` and `rm` aliases.
+To skip that addition, add this line to
 _`${ZDOTDIR:-$HOME}/.zpreztorc`_:
 
 ```sh
-zstyle ':prezto:module:utility' safe-ops 'no'.
+zstyle ':prezto:module:utility' safe-ops 'no'
 ```
 
-In addition, the following aliases have been added:
+The `nocorrect` and `noglob` aliases above are defined independently of the
+`correct` and `safe-ops` settings. The following aliases are always interactive:
 
 - `cpi` copies files and directories interactively.
 - `lni` links files and directories interactively.
